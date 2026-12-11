@@ -21,6 +21,11 @@ salir() { echo; read -r -p "Presiona Enter para cerrar..." _; exit "$1"; }
 echo "== Conciliación Sudcorp =="
 
 SISTEMA="$(uname -s)"   # Darwin = macOS, Linux = Linux
+# En macOS, si Docker Desktop está instalado pero nunca se abrió, el comando "docker"
+# todavía no está en el PATH: se usa el que viene dentro de la aplicación.
+if [ "$SISTEMA" = "Darwin" ] && [ -d "/Applications/Docker.app/Contents/Resources/bin" ]; then
+  PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin"
+fi
 SUDO=""
 
 preguntar() { read -r -p "$1 [S/n] " r; [ -z "$r" ] || [ "$r" = "s" ] || [ "$r" = "S" ]; }

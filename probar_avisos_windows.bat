@@ -1,14 +1,22 @@
 @echo off
 REM ============================================================
 REM  Envia los 3 avisos de pago de prueba, en orden (Windows 10/11)
-REM  Uso: doble clic, o desde la consola: probar_avisos_windows.bat https://otro-servidor
+REM  Uso: doble clic, o desde la consola: probar_avisos_windows.bat https://ecuaself.com
 REM  Usa curl.exe (viene con Windows). Los cuerpos estan en datos\archivos_de_prueba\
 REM  con los bytes exactos, porque la firma HMAC depende de cada byte.
 REM ============================================================
 setlocal
 cd /d "%~dp0"
-set BASE=%~1
-if "%BASE%"=="" set BASE=http://localhost:8069
+set "BASE=%~1"
+if not "%BASE%"=="" goto enviar
+echo A donde envio los 3 avisos de prueba?
+echo   1) A esta computadora      (http://localhost:8069)
+echo   2) Al servidor en la nube  (https://ecuaself.com)
+choice /C 12 /M "Elige 1 o 2"
+if errorlevel 2 (set "BASE=https://ecuaself.com") else (set "BASE=http://localhost:8069")
+:enviar
+echo Enviando a %BASE%/sudcorp/aviso
+echo.
 set CARPETA=datos\archivos_de_prueba
 
 echo === Aviso 1

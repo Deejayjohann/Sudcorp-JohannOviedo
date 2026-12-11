@@ -8,6 +8,12 @@ Módulo de **Odoo 19 Community** (`sudcorp_conciliacion`) que:
 
 La lógica de conciliación está en Python puro (`infraestructura/modulo_odoo/sudcorp_conciliacion/lib/conciliador.py`): la usa el módulo y también se puede ejecutar sola desde la terminal.
 
+## Aplicación publicada
+
+La aplicación está desplegada en un servidor real en la nube, con HTTPS: **https://ecuaself.com**. El webhook de avisos está en `https://ecuaself.com/sudcorp/aviso`.
+
+> El Aviso 1 sale **aceptado** solo la primera vez que llega a un servidor. Desde ahí, cualquier reenvío (de cualquier persona) responde **duplicado**, que es justamente lo que pide la Parte 2.
+
 ## Qué hay en cada carpeta
 
 ```
@@ -136,7 +142,7 @@ curl -s -X POST http://localhost:8069/sudcorp/aviso \
   --data-binary '{"transaccion":"TX-90014","referencia":"CO-FE-2047","moneda":"COP","monto":76000,"estado":"aprobado","fecha":"2026-11-26"}'
 ```
 
-También están los lanzadores que envían los tres en orden: `probar_avisos_windows.bat` (doble clic; usa el `curl.exe` que trae Windows 10/11), `probar_avisos_mac.command` (doble clic) y `./probar_avisos_linux.sh`. Aceptan otra URL como parámetro, por ejemplo `./probar_avisos_linux.sh https://otro-servidor`. Los cuerpos exactos están en `datos/archivos_de_prueba/aviso1.json` y `aviso3.json`; también sirven para enviarlos desde Postman (Body → binary).
+También están los lanzadores que envían los tres en orden: `probar_avisos_windows.bat` (doble clic; usa el `curl.exe` que trae Windows 10/11), `probar_avisos_mac.command` (doble clic) y `./probar_avisos_linux.sh`. Al abrirlos **preguntan a dónde enviar**: `1` a esta computadora (`http://localhost:8069`) o `2` al servidor publicado (`https://ecuaself.com`). También aceptan la URL como parámetro, por ejemplo `./probar_avisos_linux.sh https://ecuaself.com`. Los cuerpos exactos están en `datos/archivos_de_prueba/aviso1.json` y `aviso3.json`; también sirven para Postman (Body → binary).
 
 ### Qué respondió la solución
 
