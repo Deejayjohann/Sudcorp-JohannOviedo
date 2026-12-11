@@ -30,7 +30,7 @@ Sudcorp-addons-odoo/
 │   ├── config/odoo.conf
 │   └── modulo_odoo/sudcorp_conciliacion/   ← el código (módulo de Odoo)
 └── datos/
-    ├── RESPUESTAS.md              ← respuestas de las Partes 3, 4 y 5
+    ├── RESPUESTAS.pdf             ← respuestas de las Partes 3, 4 y 5
     ├── resultado.csv              ← resultado generado por la aplicación (Parte 1)
     └── archivos_de_prueba/        ← facturas.csv, pagos.csv y los cuerpos de los avisos
 ```
@@ -199,7 +199,7 @@ Completado:
 - Parte 1 completa (módulo Odoo y script de línea de comandos), con `resultado.csv`.
 - Parte 2 completa: firma, duplicados persistentes (`UNIQUE` en la base), asiento, estado de la factura y registro de cada aviso.
 - Parte 3: `docker-compose.yml` y respuestas escritas.
-- Partes 4 y 5: respuestas en [datos/RESPUESTAS.md](datos/RESPUESTAS.md).
+- Partes 4 y 5: respuestas en [datos/RESPUESTAS.pdf](datos/RESPUESTAS.pdf).
 
 Cómo se probó: el módulo se instaló y se probó en **Odoo 19.0 Community (código fuente oficial) con PostgreSQL 16**: carga de CSV desde el wizard, los 3 avisos, reinicio del servidor y reenvío del Aviso 1 (sigue siendo duplicado), y las vistas en el navegador. El `docker-compose.yml` usa las imágenes oficiales `odoo:19.0` y `postgres:16`; en mi equipo de desarrollo (un contenedor sin permisos para crear redes de Docker) no pude levantarlo, así que es la única pieza que no ejecuté de punta a punta.
 
@@ -211,4 +211,4 @@ Pendiente / mejoras con más tiempo:
 
 ## Herramientas de IA usadas
 
-Claude (Claude Code), para la estructura del módulo, el conciliador y la redacción. Detalle de qué revisé y corregí en la Parte 5 de [datos/RESPUESTAS.md](datos/RESPUESTAS.md#parte-5-explica-tu-código).
+Claude (Claude Code), para la estructura del módulo, el conciliador y la redacción. Detalle de qué revisé y corregí en la Parte 5 de [datos/RESPUESTAS.pdf](datos/RESPUESTAS.pdf) (Parte 5).
