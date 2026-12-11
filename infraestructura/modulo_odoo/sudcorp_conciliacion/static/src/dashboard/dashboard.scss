@@ -1,0 +1,33 @@
+.sudcorp_dashboard {
+    .sudcorp_kpi {
+        position: relative;
+        overflow: hidden;
+        .sudcorp_kpi_valor {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .sudcorp_kpi_icono {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.6rem;
+            opacity: 0.18;
+        }
+    }
+    .sudcorp_chart {
+        position: relative;
+        height: 260px;
+    }
+    .sudcorp_click {
+        cursor: pointer;
+    }
+    .sudcorp_badge_exceso {
+        background-color: #6f42c1;
+        color: #fff;
+    }
+    .card {
+        border-radius: 0.75rem;
+    }
+}

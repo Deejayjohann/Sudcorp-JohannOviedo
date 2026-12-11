@@ -1,0 +1,15 @@
+tipo,referencia,empresa,cliente,moneda,monto_factura,cobrado_neto,comisiones,saldo_pendiente,estado,motivo,transacciones
+FACTURA,EC-001-001-000101,Sudcorp Ecuador,Alimentos Andinos S.A.,USD,1150,0,34.50,1150,Pendiente,Reembolso TX-90012 de 1150,TX-90001 (aprobado 1150) ; TX-90012 (reembolso -1150)
+FACTURA,EC-001-001-000102,Sudcorp Ecuador,Lácteos del Valle Cía. Ltda.,USD,480.50,480.50,14.42,0,Pagada,,TX-90002 (aprobado 200) ; TX-90003 (aprobado 280.50)
+FACTURA,EC-001-001-000103,Sudcorp Ecuador,Panificadora Quito,USD,2300,0,0,2300,Pendiente,Sin cobros aprobados,TX-90004 (rechazado 2300)
+FACTURA,EC-001-001-000104,Sudcorp Ecuador,Distribuidora Sierra,USD,95.20,0,0,95.20,Pendiente,,
+FACTURA,CO-FE-2045,Sudcorp Colombia,Frutas del Cauca SAS,COP,3850000,3850000,115500,0,Pagada,,TX-90005 (aprobado 3850000)
+FACTURA,CO-FE-2046,Sudcorp Colombia,Café Origen SAS,COP,12400000,24800000,744000,0,Pago en exceso,,TX-90006 (aprobado 12400000) ; TX-90007 (aprobado 12400000)
+FACTURA,CO-FE-2047,Sudcorp Colombia,Snacks Bogotá SAS,COP,760000,0,0,760000,Pendiente,,
+FACTURA,PE-F001-0331,Sudcorp Perú,Conservas del Pacífico SAC,PEN,5200,5200,156,0,Pagada,,TX-90008 (aprobado 5200)
+FACTURA,PE-F001-0332,Sudcorp Perú,Bebidas Lima SAC,PEN,1890.40,0,0,1890.40,Observada,Moneda no coincide: TX-90009 pagó en USD y la factura es en PEN (pago no aplicado),TX-90009 (aprobado 1890.40)
+FACTURA,PE-F001-0333,Sudcorp Perú,Agroexport Ica SAC,PEN,9700,9700,291,0,Pagada,,TX-90011 (aprobado 9700)
+PAGO_SIN_FACTURA,PE-F001-0399,,,PEN,,640,19.20,,aprobado,No existe la factura PE-F001-0399,TX-90010
+TOTAL_MONEDA,,,,COP,,28650000,859500,760000,,Cobrado aplicado a facturas: 28650000,
+TOTAL_MONEDA,,,,PEN,,15540,466.20,1890.40,,Cobrado aplicado a facturas: 14900,
+TOTAL_MONEDA,,,,USD,,2370.90,105.63,3545.20,,Cobrado aplicado a facturas: 480.50,

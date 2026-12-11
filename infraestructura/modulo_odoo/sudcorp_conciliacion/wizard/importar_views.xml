@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_importar_form" model="ir.ui.view">
+        <field name="name">sudcorp.importar.form</field>
+        <field name="model">sudcorp.importar</field>
+        <field name="arch" type="xml">
+            <form string="Cargar archivos">
+                <group invisible="procesado">
+                    <field name="archivo_facturas" filename="nombre_facturas"/>
+                    <field name="nombre_facturas" invisible="1"/>
+                    <field name="archivo_pagos" filename="nombre_pagos"/>
+                    <field name="nombre_pagos" invisible="1"/>
+                </group>
+                <group invisible="not procesado">
+                    <field name="resultado" filename="nombre_resultado"/>
+                    <field name="nombre_resultado" invisible="1"/>
+                    <field name="avisos"/>
+                </group>
+                <field name="procesado" invisible="1"/>
+                <footer>
+                    <button name="action_procesar" string="Conciliar" type="object" class="btn-primary" invisible="procesado"/>
+                    <button name="action_ver_facturas" string="Ver facturas" type="object" class="btn-primary" invisible="not procesado"/>
+                    <button string="Cerrar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_importar" model="ir.actions.act_window">
+        <field name="name">Cargar facturas y pagos</field>
+        <field name="res_model">sudcorp.importar</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

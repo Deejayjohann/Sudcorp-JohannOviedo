@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">sudcorp_dashboard</field>
+    </record>
+
+    <record id="view_carga_list" model="ir.ui.view">
+        <field name="name">sudcorp.carga.list</field>
+        <field name="model">sudcorp.carga</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="usuario_id" widget="many2one_avatar_user"/>
+                <field name="nombre_facturas"/>
+                <field name="nombre_pagos"/>
+                <field name="num_facturas"/>
+                <field name="num_pagos"/>
+                <field name="num_pagadas" decoration-success="1"/>
+                <field name="num_pendiente"/>
+                <field name="num_parcial"/>
+                <field name="num_exceso"/>
+                <field name="num_observada" decoration-danger="num_observada"/>
+                <field name="num_sin_factura" decoration-warning="num_sin_factura"/>
+                <button name="action_ver_dashboard" type="object" string="Dashboard" icon="fa-line-chart" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_carga_form" model="ir.ui.view">
+        <field name="name">sudcorp.carga.form</field>
+        <field name="model">sudcorp.carga</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_ver_dashboard" type="object" string="Ver dashboard" class="btn-primary" icon="fa-line-chart"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Carga">
+                            <field name="fecha"/>
+                            <field name="usuario_id"/>
+                            <field name="archivo_facturas" filename="nombre_facturas"/>
+                            <field name="nombre_facturas" invisible="1"/>
+                            <field name="archivo_pagos" filename="nombre_pagos"/>
+                            <field name="nombre_pagos" invisible="1"/>
+                            <field name="resultado_csv" filename="nombre_resultado"/>
+                            <field name="nombre_resultado" invisible="1"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="num_facturas"/>
+                            <field name="num_pagos"/>
+                            <field name="num_pagadas"/>
+                            <field name="num_parcial"/>
+                            <field name="num_pendiente"/>
+                            <field name="num_exceso"/>
+                            <field name="num_observada"/>
+                            <field name="num_sin_factura"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Resultado por factura">
+                            <field name="linea_ids">
+                                <list decoration-success="estado == 'Pagada'" decoration-danger="estado == 'Observada' or tipo == 'sin_factura'"
+                                      decoration-warning="estado in ('Pago parcial', 'Pago en exceso')">
+                                    <field name="tipo"/>
+                                    <field name="referencia"/>
+                                    <field name="empresa"/>
+                                    <field name="cliente"/>
+                                    <field name="moneda"/>
+                                    <field name="monto"/>
+                                    <field name="cobrado_neto"/>
+                                    <field name="comisiones"/>
+                                    <field name="saldo"/>
+                                    <field name="estado" widget="badge"/>
+                                    <field name="motivo"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Totales por moneda">
+                            <field name="total_ids">
+                                <list>
+                                    <field name="moneda"/>
+                                    <field name="cobrado"/>
+                                    <field name="cobrado_aplicado"/>
+                                    <field name="comisiones"/>
+                                    <field name="saldo_pendiente"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Avisos de lectura">
+                            <field name="avisos"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_carga_search" model="ir.ui.view">
+        <field name="name">sudcorp.carga.search</field>
+        <field name="model">sudcorp.carga</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="usuario_id"/>
+                <filter name="con_observadas" string="Con observadas" domain="[('num_observada', '>', 0)]"/>
+                <filter name="g_usuario" string="Usuario" context="{'group_by': 'usuario_id'}"/>
+                <filter name="g_fecha" string="Fecha" context="{'group_by': 'fecha:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_carga" model="ir.actions.act_window">
+        <field name="name">Historial de cargas</field>
+        <field name="res_model">sudcorp.carga</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aún no hay cargas</p>
+            <p>Cada vez que concilias facturas.csv y pagos.csv queda aquí un registro con los archivos, el resultado y su dashboard.</p>
+        </field>
+    </record>
+</odoo>

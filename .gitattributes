@@ -1,0 +1,6 @@
+# Scripts con el final de línea que cada sistema necesita
+*.sh       text eol=lf
+*.command  text eol=lf
+*.bat      text eol=crlf
+# Cuerpos de los avisos: bytes exactos (la firma HMAC depende de cada byte)
+datos/archivos_de_prueba/aviso*.json binary

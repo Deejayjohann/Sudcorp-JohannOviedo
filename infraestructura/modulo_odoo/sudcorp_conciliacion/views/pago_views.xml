@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pago_list" model="ir.ui.view">
+        <field name="name">sudcorp.pago.list</field>
+        <field name="model">sudcorp.pago</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="not factura_id" decoration-muted="estado == 'rechazado'">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="referencia_original"/>
+                <field name="factura_id"/>
+                <field name="moneda"/>
+                <field name="monto"/>
+                <field name="estado"/>
+                <field name="comision"/>
+                <field name="aplicado"/>
+                <field name="origen"/>
+                <field name="nota" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pago_search" model="ir.ui.view">
+        <field name="name">sudcorp.pago.search</field>
+        <field name="model">sudcorp.pago</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="referencia"/>
+                <filter name="sin_factura" string="Sin factura" domain="[('factura_id', '=', False)]"/>
+                <filter name="no_aplicados" string="No aplicados" domain="[('aplicado', '=', False)]"/>
+                <separator/>
+                <filter name="g_moneda" string="Moneda" context="{'group_by': 'moneda'}"/>
+                <filter name="g_estado" string="Estado" context="{'group_by': 'estado'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pago" model="ir.actions.act_window">
+        <field name="name">Pagos</field>
+        <field name="res_model">sudcorp.pago</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_pago_sin_factura" model="ir.actions.act_window">
+        <field name="name">Pagos sin factura</field>
+        <field name="res_model">sudcorp.pago</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('factura_id', '=', False)]</field>
+    </record>
+</odoo>

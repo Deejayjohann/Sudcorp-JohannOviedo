@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sudcorp_factura,sudcorp.factura,model_sudcorp_factura,base.group_user,1,1,1,1
+access_sudcorp_pago,sudcorp.pago,model_sudcorp_pago,base.group_user,1,1,1,1
+access_sudcorp_aviso,sudcorp.aviso,model_sudcorp_aviso,base.group_user,1,0,0,0
+access_sudcorp_total,sudcorp.total,model_sudcorp_total,base.group_user,1,0,0,0
+access_sudcorp_importar,sudcorp.importar,model_sudcorp_importar,base.group_user,1,1,1,1
+access_sudcorp_carga,sudcorp.carga,model_sudcorp_carga,base.group_user,1,1,1,0
+access_sudcorp_carga_linea,sudcorp.carga.linea,model_sudcorp_carga_linea,base.group_user,1,1,1,0
+access_sudcorp_carga_total,sudcorp.carga.total,model_sudcorp_carga_total,base.group_user,1,1,1,0

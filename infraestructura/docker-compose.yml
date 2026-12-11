@@ -1,0 +1,48 @@
+# Levanta Odoo 19 Community + PostgreSQL 16 con el módulo ya instalado.
+#
+#   Desde la carpeta principal del proyecto:
+#     docker compose -f infraestructura/docker-compose.yml up -d
+#   o desde esta carpeta:
+#     docker compose up -d
+#
+#   Abrir http://localhost:8069  (usuario: admin / clave: admin)
+name: sudcorp
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+      # Clave de la pasarela: fuera del código. En producción va en un .env o gestor de secretos.
+      SUDCORP_CLAVE_PASARELA: ${SUDCORP_CLAVE_PASARELA:-sudcorp-prueba-2026}
+    # Crea la base "sudcorp" e instala el módulo en el primer arranque
+    command: ["--", "-d", "sudcorp", "-i", "sudcorp_conciliacion", "--db-filter=^sudcorp$$"]
+    volumes:
+      # Las rutas son relativas a esta carpeta (infraestructura/)
+      - ./modulo_odoo:/mnt/extra-addons:ro
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sudcorp_conciliacion.Dashboard">
+        <div class="o_action sudcorp_dashboard h-100 overflow-auto bg-light">
+            <t t-set="d" t-value="state.data"/>
+            <div class="container-fluid py-3 px-4">
+
+                <!-- Encabezado -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+                    <div>
+                        <h2 class="mb-0">
+                            <i class="fa fa-line-chart me-2 text-primary"/>
+                            Conciliación de cobros · <t t-esc="d.titulo"/>
+                        </h2>
+                        <small class="text-muted">
+                            <i class="fa fa-clock-o me-1"/><t t-esc="d.fecha"/> ·
+                            <i class="fa fa-user ms-1 me-1"/><t t-esc="d.usuario"/> ·
+                            <i class="fa fa-file-text-o ms-1 me-1"/><t t-esc="d.archivos"/>
+                        </small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" t-on-click="nuevaCarga"><i class="fa fa-upload me-1"/>Nueva carga</button>
+                        <button class="btn btn-secondary" t-on-click="descargarResultado"><i class="fa fa-download me-1"/>resultado.csv</button>
+                        <button t-if="d.modo === 'carga'" class="btn btn-secondary" t-on-click="abrirRegistroCarga"><i class="fa fa-folder-open me-1"/>Ver registro</button>
+                        <button t-if="d.modo === 'carga'" class="btn btn-outline-primary" t-on-click="verActual"><i class="fa fa-refresh me-1"/>Estado actual</button>
+                        <button class="btn btn-outline-secondary" t-on-click="verHistorial"><i class="fa fa-history me-1"/>Historial</button>
+                    </div>
+                </div>
+
+                <div t-if="!d.facturas.length" class="alert alert-info">
+                    Todavía no hay facturas cargadas. Usa <b>Nueva carga</b> para subir facturas.csv y pagos.csv.
+                </div>
+
+                <t t-if="d.facturas.length">
+                    <!-- KPIs -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-lg-3">
+                            <div class="card sudcorp_kpi border-0 shadow-sm"><div class="card-body">
+                                <div class="text-muted small">Facturas</div>
+                                <div class="sudcorp_kpi_valor"><t t-esc="d.kpis.facturas"/></div>
+                                <i class="fa fa-file-text-o sudcorp_kpi_icono text-primary"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card sudcorp_kpi border-0 shadow-sm"><div class="card-body">
+                                <div class="text-muted small">Pagadas</div>
+                                <div class="sudcorp_kpi_valor text-success"><t t-esc="d.kpis.pagadas"/></div>
+                                <i class="fa fa-check-circle sudcorp_kpi_icono text-success"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card sudcorp_kpi border-0 shadow-sm"><div class="card-body">
+                                <div class="text-muted small">Pendientes / parciales</div>
+                                <div class="sudcorp_kpi_valor text-warning"><t t-esc="d.kpis.pendientes"/></div>
+                                <i class="fa fa-hourglass-half sudcorp_kpi_icono text-warning"/>
+                            </div></div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card sudcorp_kpi border-0 shadow-sm"><div class="card-body">
+                                <div class="text-muted small">Requieren revisión</div>
+                                <div class="sudcorp_kpi_valor text-danger"><t t-esc="d.kpis.alertas + d.sin_factura.length"/></div>
+                                <div class="small text-muted">observadas, exceso y pagos sin factura</div>
+                                <i class="fa fa-exclamation-triangle sudcorp_kpi_icono text-danger"/>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <!-- Totales por moneda -->
+                    <div class="row g-3 mb-3">
+                        <div t-foreach="d.monedas" t-as="m" t-key="m.moneda" class="col-12 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h4 class="mb-0"><span class="badge text-bg-primary"><t t-esc="m.moneda"/></span></h4>
+                                    <span class="fw-bold"><t t-esc="m.porcentaje"/>% cobrado</span>
+                                </div>
+                                <div class="progress mb-3" style="height: 8px;">
+                                    <div class="progress-bar bg-success" t-att-style="'width: ' + Math.min(m.porcentaje, 100) + '%'"/>
+                                </div>
+                                <table class="table table-sm mb-0">
+                                    <tr><td class="text-muted">Facturado</td><td class="text-end"><t t-esc="dinero(m.facturado, m.moneda)"/></td></tr>
+                                    <tr><td class="text-muted">Total cobrado</td><td class="text-end fw-bold"><t t-esc="dinero(m.cobrado, m.moneda)"/></td></tr>
+                                    <tr><td class="text-muted">Aplicado a facturas</td><td class="text-end"><t t-esc="dinero(m.cobrado_aplicado, m.moneda)"/></td></tr>
+                                    <tr><td class="text-muted">Comisiones</td><td class="text-end"><t t-esc="dinero(m.comisiones, m.moneda)"/></td></tr>
+                                    <tr><td class="text-muted">Saldo pendiente</td><td class="text-end fw-bold text-danger"><t t-esc="dinero(m.saldo_pendiente, m.moneda)"/></td></tr>
+                                </table>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <!-- Gráficos -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <h5>Facturas por estado</h5>
+                                <div class="sudcorp_chart"><canvas t-ref="canvasEstados"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <h5>Estado por empresa</h5>
+                                <div class="sudcorp_chart"><canvas t-ref="canvasEmpresas"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <h5>Cobrado vs. pendiente por moneda</h5>
+                                <div class="sudcorp_chart"><canvas t-ref="canvasMonedas"/></div>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <!-- Alertas y pagos sin factura -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-xl-7">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <h5><i class="fa fa-exclamation-triangle text-danger me-1"/>Facturas que requieren revisión</h5>
+                                <div t-if="!alertas.length" class="text-muted">Sin alertas.</div>
+                                <table t-else="" class="table table-sm table-hover align-middle mb-0">
+                                    <thead><tr><th>Factura</th><th>Cliente</th><th class="text-end">Monto</th><th class="text-end">Cobrado</th><th>Estado</th><th>Motivo</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="alertas" t-as="f" t-key="f.factura">
+                                            <td class="fw-bold text-nowrap"><t t-esc="f.factura"/></td>
+                                            <td><t t-esc="f.cliente"/></td>
+                                            <td class="text-end"><t t-esc="dinero(f.monto, f.moneda)"/></td>
+                                            <td class="text-end"><t t-esc="dinero(f.cobrado_neto, f.moneda)"/></td>
+                                            <td><span t-attf-class="badge #{claseEstado(f.estado)}"><t t-esc="f.estado"/></span></td>
+                                            <td class="small"><t t-esc="f.motivo"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div></div>
+                        </div>
+                        <div class="col-12 col-xl-5">
+                            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                                <h5><i class="fa fa-question-circle text-warning me-1"/>Pagos sin factura</h5>
+                                <div t-if="!d.sin_factura.length" class="text-muted">Todos los pagos tienen factura.</div>
+                                <table t-else="" class="table table-sm mb-0">
+                                    <thead><tr><th>Transacción</th><th>Referencia</th><th class="text-end">Monto</th><th>Estado</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="d.sin_factura" t-as="p" t-key="p.transaccion">
+                                            <td class="fw-bold"><t t-esc="p.transaccion"/></td>
+                                            <td><t t-esc="p.referencia"/></td>
+                                            <td class="text-end"><t t-esc="dinero(p.monto, p.moneda)"/></td>
+                                            <td><t t-esc="p.estado"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <!-- Todas las facturas -->
+                    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+                        <h5><i class="fa fa-list me-1"/>Detalle por factura</h5>
+                        <table class="table table-sm table-hover align-middle mb-0">
+                            <thead><tr><th>Factura</th><th>Empresa</th><th>Cliente</th><th class="text-end">Monto</th><th class="text-end">Cobrado neto</th><th class="text-end">Comisiones</th><th class="text-end">Saldo</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.facturas" t-as="f" t-key="f.factura">
+                                    <td class="fw-bold text-nowrap"><t t-esc="f.factura"/></td>
+                                    <td><t t-esc="f.empresa"/></td>
+                                    <td><t t-esc="f.cliente"/></td>
+                                    <td class="text-end"><t t-esc="dinero(f.monto, f.moneda)"/></td>
+                                    <td class="text-end"><t t-esc="dinero(f.cobrado_neto, f.moneda)"/></td>
+                                    <td class="text-end"><t t-esc="dinero(f.comisiones, f.moneda)"/></td>
+                                    <td class="text-end"><t t-esc="dinero(f.saldo, f.moneda)"/></td>
+                                    <td><span t-attf-class="badge #{claseEstado(f.estado)}" t-att-title="f.motivo"><t t-esc="f.estado"/></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div></div>
+                </t>
+
+                <div class="row g-3">
+                    <!-- Avisos recientes (solo estado actual) -->
+                    <div t-if="d.modo === 'actual'" class="col-12 col-xl-6">
+                        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                            <h5><i class="fa fa-bolt text-primary me-1"/>Últimos avisos de la pasarela</h5>
+                            <div t-if="!d.ultimos_avisos.length" class="text-muted">Aún no llegan avisos.</div>
+                            <table t-else="" class="table table-sm mb-0">
+                                <tbody>
+                                    <tr t-foreach="d.ultimos_avisos" t-as="a" t-key="a.id">
+                                        <td class="small text-muted text-nowrap"><t t-esc="a.recibido"/></td>
+                                        <td class="fw-bold"><t t-esc="a.transaccion or '-'"/></td>
+                                        <td><span t-attf-class="badge #{claseAviso(a.resultado)}"><t t-esc="a.resultado"/></span></td>
+                                        <td class="small"><t t-esc="a.mensaje"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div></div>
+                    </div>
+                    <!-- Historial de cargas -->
+                    <div t-att-class="d.modo === 'actual' ? 'col-12 col-xl-6' : 'col-12'">
+                        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                            <h5><i class="fa fa-history me-1"/>Historial de cargas</h5>
+                            <div t-if="!d.historial.length" class="text-muted">Sin cargas todavía.</div>
+                            <table t-else="" class="table table-sm table-hover mb-0">
+                                <thead><tr><th>Carga</th><th>Fecha</th><th class="text-end">Facturas</th><th class="text-end">Pagadas</th><th class="text-end">Observadas</th><th class="text-end">Sin factura</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.historial" t-as="h" t-key="h.id" class="sudcorp_click"
+                                        t-att-class="{'table-primary': h.id === d.carga_id}" t-on-click="() => this.abrirCarga(h.id)">
+                                        <td class="fw-bold text-primary"><t t-esc="h.name"/></td>
+                                        <td class="small"><t t-esc="h.fecha"/></td>
+                                        <td class="text-end"><t t-esc="h.num_facturas"/></td>
+                                        <td class="text-end text-success"><t t-esc="h.num_pagadas"/></td>
+                                        <td class="text-end text-danger"><t t-esc="h.num_observada"/></td>
+                                        <td class="text-end text-warning"><t t-esc="h.num_sin_factura"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div></div>
+                    </div>
+                </div>
+
+                <div t-if="d.avisos_lectura" class="alert alert-secondary mt-3 small mb-0" style="white-space: pre-line;">
+                    <b>Avisos de lectura de los archivos:</b><br/><t t-esc="d.avisos_lectura"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_factura_list" model="ir.ui.view">
+        <field name="name">sudcorp.factura.list</field>
+        <field name="model">sudcorp.factura</field>
+        <field name="arch" type="xml">
+            <list decoration-success="estado == 'Pagada'" decoration-warning="estado in ('Pago parcial', 'Pago en exceso')"
+                  decoration-danger="estado == 'Observada'" decoration-muted="estado == 'Pendiente'">
+                <field name="name"/>
+                <field name="empresa"/>
+                <field name="cliente"/>
+                <field name="moneda"/>
+                <field name="monto"/>
+                <field name="cobrado_neto"/>
+                <field name="comisiones"/>
+                <field name="saldo"/>
+                <field name="estado" widget="badge"/>
+                <field name="motivo"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_factura_form" model="ir.ui.view">
+        <field name="name">sudcorp.factura.form</field>
+        <field name="model">sudcorp.factura</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="empresa"/>
+                            <field name="pais"/>
+                            <field name="cliente"/>
+                            <field name="fecha_emision"/>
+                        </group>
+                        <group>
+                            <field name="moneda"/>
+                            <field name="monto"/>
+                            <field name="cobrado_neto"/>
+                            <field name="comisiones"/>
+                            <field name="saldo"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="motivo"/>
+                        <field name="motivo_importacion" invisible="not motivo_importacion"/>
+                    </group>
+                    <field name="pago_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="fecha"/>
+                            <field name="moneda"/>
+                            <field name="monto"/>
+                            <field name="estado"/>
+                            <field name="comision"/>
+                            <field name="origen"/>
+                            <field name="aplicado"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_factura_search" model="ir.ui.view">
+        <field name="name">sudcorp.factura.search</field>
+        <field name="model">sudcorp.factura</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="cliente"/>
+                <filter name="observadas" string="Observadas" domain="[('estado', '=', 'Observada')]"/>
+                <filter name="por_cobrar" string="Con saldo" domain="[('saldo', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="g_moneda" string="Moneda" context="{'group_by': 'moneda'}"/>
+                <filter name="g_estado" string="Estado" context="{'group_by': 'estado'}"/>
+                <filter name="g_empresa" string="Empresa" context="{'group_by': 'empresa'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_factura_pivot" model="ir.ui.view">
+        <field name="name">sudcorp.factura.pivot</field>
+        <field name="model">sudcorp.factura</field>
+        <field name="arch" type="xml">
+            <pivot string="Conciliación por moneda">
+                <field name="moneda" type="row"/>
+                <field name="estado" type="col"/>
+                <field name="monto" type="measure"/>
+                <field name="cobrado_neto" type="measure"/>
+                <field name="saldo" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_factura_graph" model="ir.ui.view">
+        <field name="name">sudcorp.factura.graph</field>
+        <field name="model">sudcorp.factura</field>
+        <field name="arch" type="xml">
+            <graph string="Facturas por estado" type="pie">
+                <field name="estado"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_factura" model="ir.actions.act_window">
+        <field name="name">Facturas conciliadas</field>
+        <field name="res_model">sudcorp.factura</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{'search_default_g_moneda': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Carga facturas.csv y pagos.csv desde Conciliación &gt; Cargar archivos</p>
+        </field>
+    </record>
+
+    <record id="action_tablero" model="ir.actions.act_window">
+        <field name="name">Tablero</field>
+        <field name="res_model">sudcorp.factura</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+    <record id="view_total_list" model="ir.ui.view">
+        <field name="name">sudcorp.total.list</field>
+        <field name="model">sudcorp.total</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="moneda"/>
+                <field name="cobrado"/>
+                <field name="cobrado_aplicado"/>
+                <field name="comisiones"/>
+                <field name="saldo_pendiente"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_total" model="ir.actions.act_window">
+        <field name="name">Totales por moneda</field>
+        <field name="res_model">sudcorp.total</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_descargar_resultado" model="ir.actions.act_url">
+        <field name="name">Descargar resultado.csv</field>
+        <field name="url">/sudcorp/resultado.csv</field>
+        <field name="target">self</field>
+    </record>
+</odoo>

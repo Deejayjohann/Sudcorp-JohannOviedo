@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_aviso_list" model="ir.ui.view">
+        <field name="name">sudcorp.aviso.list</field>
+        <field name="model">sudcorp.aviso</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-success="resultado == 'aceptado'" decoration-warning="resultado == 'duplicado'"
+                  decoration-danger="resultado == 'rechazado'">
+                <field name="recibido"/>
+                <field name="transaccion"/>
+                <field name="resultado" widget="badge"/>
+                <field name="mensaje"/>
+                <field name="factura"/>
+                <field name="estado_factura"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_aviso_form" model="ir.ui.view">
+        <field name="name">sudcorp.aviso.form</field>
+        <field name="model">sudcorp.aviso</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="transaccion"/>
+                            <field name="recibido"/>
+                            <field name="resultado"/>
+                            <field name="mensaje"/>
+                        </group>
+                        <group>
+                            <field name="firma_valida"/>
+                            <field name="factura"/>
+                            <field name="estado_factura"/>
+                        </group>
+                    </group>
+                    <separator string="Asiento contable"/>
+                    <field name="asiento" class="font-monospace" style="white-space: pre;"/>
+                    <separator string="Cuerpo recibido"/>
+                    <field name="cuerpo" class="font-monospace"/>
+                    <field name="firma_recibida"/>
+                    <separator string="Respuesta enviada"/>
+                    <field name="respuesta" class="font-monospace" style="white-space: pre;"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aviso" model="ir.actions.act_window">
+        <field name="name">Avisos de pago recibidos</field>
+        <field name="res_model">sudcorp.aviso</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

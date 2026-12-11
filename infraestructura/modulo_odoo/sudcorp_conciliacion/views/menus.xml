@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Conciliación Sudcorp" action="action_dashboard" sequence="5"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_dashboard" sequence="1"/>
+    <menuitem id="menu_importar" name="Cargar archivos" parent="menu_root" action="action_importar" sequence="2"/>
+    <menuitem id="menu_cargas" name="Historial de cargas" parent="menu_root" action="action_carga" sequence="3"/>
+    <menuitem id="menu_facturas" name="Facturas" parent="menu_root" action="action_factura" sequence="4"/>
+    <menuitem id="menu_pagos_root" name="Pagos" parent="menu_root" sequence="5"/>
+    <menuitem id="menu_pagos" name="Todos los pagos" parent="menu_pagos_root" action="action_pago" sequence="1"/>
+    <menuitem id="menu_pagos_sin_factura" name="Pagos sin factura" parent="menu_pagos_root" action="action_pago_sin_factura" sequence="2"/>
+    <menuitem id="menu_avisos" name="Avisos (webhook)" parent="menu_root" action="action_aviso" sequence="6"/>
+    <menuitem id="menu_reportes" name="Reportes" parent="menu_root" sequence="7"/>
+    <menuitem id="menu_tablero" name="Análisis (pivot y gráficos)" parent="menu_reportes" action="action_tablero" sequence="1"/>
+    <menuitem id="menu_totales" name="Totales por moneda" parent="menu_reportes" action="action_total" sequence="2"/>
+    <menuitem id="menu_descargar" name="Descargar resultado.csv" parent="menu_reportes" action="action_descargar_resultado" sequence="3"/>
+</odoo>
